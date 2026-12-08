@@ -16,14 +16,16 @@ Shows how to answer questions that need more than one fact table, such as **sell
 What's inside:
 
 - Sample Foot Locker-style data: 5 stores (including footlocker.com), 6 products, a 4-5-4 retail calendar, receipt-level sales, daily inventory snapshots and store traffic.
-- One metric view per fact and one per shared dimension, with field descriptions written for Genie.
+- One metric view per shared dimension and one per fact, with field descriptions written for Genie. Each fact view joins the dimension views, so it carries their columns without a join in your query.
+- Governed views that define the cross-fact KPIs once: a sell-through view and a store conversion view.
 - Relationships between them, including two store roles (selling store and fulfilling store).
-- About 50 tests. Each answer is checked against hand-written SQL (`pass` column). Common mistakes are shown next to the right way. Known limits are commented out with the error you'd see.
-- A "How to find a test" key at the top explains the test IDs (T, W, C, L, N, D, S, P).
+- At the end, the documented limitations of Publish to Power BI.
+- 75 tests. Answers are checked against hand-written SQL (`pass` column). Common mistakes are shown next to the right way. Known limits are commented out with the error you'd see.
+- A "How to find a test" key at the top explains the test IDs (K, E, M, V, L, D, S, P, A).
 
 **Requirements:** Databricks Runtime 19 or later, or a SQL warehouse (query-time joins and relationships are in Beta). Permission to create a schema in the catalog you choose.
 
-**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. A full run takes about 4 minutes. **The notebook starts with `DROP SCHEMA IF EXISTS ... CASCADE` on the schema you choose, so anything already in that schema is deleted.** Each run rebuilds it from scratch; to clean up, drop the schema.
+**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. A full run takes about 6 to 8 minutes on a SQL warehouse. **The notebook starts with `DROP SCHEMA IF EXISTS ... CASCADE` on the schema you choose, so anything already in that schema is deleted.** Each run rebuilds it from scratch; to clean up, drop the schema.
 
 **Docs:** [Query-time joins](https://docs.databricks.com/aws/en/uc-semantics/metric-views/user-joins) · [Relationships](https://docs.databricks.com/aws/en/uc-semantics/metric-views/relationships) · [Window and semi-additive measures](https://docs.databricks.com/aws/en/uc-semantics/metric-views/advanced-techniques) · [Blog: Beyond the semantic model](https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents)
 
