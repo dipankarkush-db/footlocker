@@ -23,7 +23,7 @@ What's inside:
 
 **Requirements:** Databricks Runtime 19 or later, or a SQL warehouse (query-time joins and relationships are in Beta). Permission to create a schema in the catalog you choose.
 
-**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. A full run takes about 4 minutes. To clean up, drop the schema.
+**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. A full run takes about 4 minutes. **The notebook starts with `DROP SCHEMA IF EXISTS ... CASCADE` on the schema you choose, so anything already in that schema is deleted.** Each run rebuilds it from scratch; to clean up, drop the schema.
 
 **Docs:** [Query-time joins](https://docs.databricks.com/aws/en/uc-semantics/metric-views/user-joins) · [Relationships](https://docs.databricks.com/aws/en/uc-semantics/metric-views/relationships) · [Window and semi-additive measures](https://docs.databricks.com/aws/en/uc-semantics/metric-views/advanced-techniques) · [Blog: Beyond the semantic model](https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents)
 
