@@ -20,12 +20,12 @@ What's inside:
 - Governed views that define the cross-fact KPIs once: a sell-through view and a store conversion view.
 - Relationships between them, including two store roles (selling store and fulfilling store).
 - At the end, the documented limitations of Publish to Power BI.
-- 75 tests. Answers are checked against hand-written SQL (`pass` column). Common mistakes are shown next to the right way. Known limits are commented out with the error you'd see.
+- 75 tests. Answers are checked against hand-written SQL (`pass` column). Common mistakes are shown next to the right way. The notebook is saved with the output of a full run. Nine cells are expected errors (known limits) that run and fail on purpose, so you can see each error.
 - A "How to find a test" key at the top explains the test IDs (K, E, M, V, L, D, S, P, A).
 
 **Requirements:** Databricks Runtime 19 or later, or a SQL warehouse (query-time joins and relationships are in Beta). Permission to create a schema in the catalog you choose.
 
-**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. A full run takes about 6 to 8 minutes on a SQL warehouse. **The notebook starts with `DROP SCHEMA IF EXISTS ... CASCADE` on the schema you choose, so anything already in that schema is deleted.** Each run rebuilds it from scratch; to clean up, drop the schema.
+**How to run it:** import the `.ipynb` file into your workspace (or open it from a Git folder), attach a SQL warehouse (or a cluster on Runtime 19 or later), fill in the `catalog` and `schema` widgets (use a new schema name), then click **Run all**. **Run all stops at the first expected error (V12):** continue each time with **Run all below** from the next cell. A full run takes about 6 to 8 minutes on a SQL warehouse. **The notebook starts with `DROP SCHEMA IF EXISTS ... CASCADE` on the schema you choose, so anything already in that schema is deleted.** Each run rebuilds it from scratch; to clean up, drop the schema.
 
 **Docs:** [Query-time joins](https://docs.databricks.com/aws/en/uc-semantics/metric-views/user-joins) · [Relationships](https://docs.databricks.com/aws/en/uc-semantics/metric-views/relationships) · [Window and semi-additive measures](https://docs.databricks.com/aws/en/uc-semantics/metric-views/advanced-techniques) · [Blog: Beyond the semantic model](https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents)
 
