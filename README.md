@@ -21,7 +21,7 @@ What's inside:
 - Relationships between them, including two store roles (selling store and fulfilling store).
 - At the end, the documented limitations of Publish to Power BI.
 - 75 tests. Answers are checked against hand-written SQL (`pass` column). Common mistakes are shown next to the right way. The notebook is saved with the output of a full run. Nine cells are expected errors (known limits) that run and fail on purpose, so you can see each error.
-- A "How to find a test" key at the top explains the test IDs (K, E, M, V, L, D, S, P, A).
+- A "How to find a test" key at the top explains the test IDs (V, K, E, M, L, D, S, P, A).
 
 **Requirements:** Databricks Runtime 19 or later, or a SQL warehouse (query-time joins and relationships are in Beta). Permission to create a schema in the catalog you choose.
 
